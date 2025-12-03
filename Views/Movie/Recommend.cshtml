@@ -1,0 +1,68 @@
+﻿@model Linca_David_Lab6_MasterEB.Models.MovieRatingData
+
+@{
+    ViewData["Title"] = "Recomandare Film";
+    var score = (float)ViewBag.Score;
+    var isRecommended = score >= 3.5;
+}
+
+<h1>Sistem de Recomandare Film (ML.NET)</h1>
+<p>Introduceți ID-ul utilizatorului și ID-ul filmului pentru a obține o predicție de rating.</p>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-controller="Movie" asp-action="Recommend" method="get">
+
+            <div class="form-group mb-3">
+                <label for="userId" class="control-label">ID Utilizator</label>
+                <input type="number" step="1" name="userId" value="@Model.userId" class="form-control" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="movieId" class="control-label">ID Film</label>
+                <input type="number" step="1" name="movieId" value="@Model.movieId" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Obține Recomandarea" class="btn btn-primary" />
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@if (Model.userId > 0 || Model.movieId > 0)
+{
+    <hr />
+    <h2>Rezultat Predicție pentru Utilizatorul @ViewBag.Userld și Filmul @ViewBag.Movield</h2>
+
+    <table class="table table-bordered w-50">
+        <thead>
+            <tr>
+                <th>Metrica</th>
+                <th>Valoare</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Scor prezis (Rating)</td>
+                <td><strong>@score.ToString("F4")</strong></td>
+            </tr>
+            <tr>
+                <td>Recomandare</td>
+                <td>
+                    @if (isRecommended)
+                    {
+                        <span class="badge bg-success">✅ Recomandăm vizionarea! (Scor &ge; 3.5)</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">🛑 Nu recomandăm vizionarea. (Scor &lt; 3.5)</span>
+                    }
+                </td>
+            </tr>
+        </tbody>
+    </table>
+}
